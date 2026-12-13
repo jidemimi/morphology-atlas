@@ -1,0 +1,8 @@
+/.qa/
+/.mesh-cache/
+/tools/fma.csv
+/tools/index.json
+/tools/parts.tsv
+__pycache__/
+*.py[cod]
+/node_modules/

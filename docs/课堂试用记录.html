@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>形态志 · 课堂试用记录</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#18372e;font:16px/1.65 system-ui,sans-serif}main{max-width:900px;margin:4vw auto;padding:24px}header,footer,.bar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}header,footer{border-block:1px solid #d1d6c9;padding:16px 0}header{font-size:14px;letter-spacing:.1em}h1,h2{font-family:"Songti SC","SimSun",serif;line-height:1.4}h1{font-size:clamp(28px,5vw,42px);margin-bottom:10px}h2{margin:0 0 10px;font-size:21px}article{padding:24px;margin:18px 0;border:1px solid #d6dacf;border-radius:16px;background:#fffef9}article.active{border-color:#36634e}p{margin:8px 0 16px}small{color:#5e6e64}input,select,button,textarea{font:inherit;color:inherit;background:white;padding:8px 13px;border-radius:8px;border:1px solid #c6cebd}textarea{width:100%;min-height:68px;resize:vertical}label{display:block;margin-top:12px}button,a{cursor:pointer}a{color:#7e492b}button{border-radius:24px}button.start,#save{background:#21493e;color:white}button:disabled,select:disabled{cursor:default;opacity:.5}output{font-variant-numeric:tabular-nums;font-weight:bold;color:#884825}.bar{justify-content:flex-start}footer{margin-top:28px}@media(max-width:580px){article{padding:16px}main{padding:14px}select{width:100%}}@media print{button,a{display:none}article{break-inside:avoid}}
+#class-summary{margin:25px 0 40px;padding-top:22px;border-top:1px solid #d1d6c9}
+#class-summary input{max-width:100%}#class-summary h2{font-size:25px}
+#class-summary .scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+td,th{border-bottom:1px solid #d6dacf;padding:10px;text-align:right;white-space:nowrap}
+td:first-child,th:first-child{text-align:left}th{background:#e6ecdf}
+</style></head><body><main>
+<header><strong>形态志　/　课堂观察</strong><a href="../dist/index.html#collection" target="_blank" rel="noopener">打开标本馆 ↗</a></header>
+<h1>首次试用记录</h1>
+<p>每次只记录一人的操作。征得同意后，让试用者独立阅读题目并在另一个窗口操作。记录者在此计时，完成或放弃后停表，记录是否需要提示。</p>
+<small>无需填写姓名。内容只留在本页，刷新后清空。导出前请移除个人信息。空白表没有预填测试结果。</small>
+<section id="tasks"></section>
+<details><summary>记录者核对要点</summary>
+<p>第一项请核对是否在模型中定位瘤胃，并提到微生物发酵。第二项请核对同一目标档下双肾和眼球的相对体积变化，能否指出两侧热图分别表示本侧面中心到对侧表面的最近距离。第三项请核对能否切换心室收缩和舒张两个阶段，并说明示意节律与实测心率的区别。</p>
+<p>选做的第四项关注灰海豚前肢独立网格片由 32 变为 31，不能由此判断丢失真实骨骼。第五项在距前端 25% 处读出约 34.23%、26.53%、7.80%，注意恒河鳄含张开的下颌。用“定位”或接受他人提示后完成的任务记为“提示后完成”。</p></details>
+<footer><span role="status" id="status">尚未记录</span><button id="save" disabled>导出本次记录 CSV</button></footer>
+<section id="class-summary">
+  <h2>汇总多次试用</h2>
+  <p>一次选择多份本页导出的 CSV。每次选择会重新汇总，仅统计实际记录的任务，跳过内容完全相同的文件。每份表对应一次试用，同一人重复试用仍可能被计多次。</p>
+  <div class="bar"><input id="trial-files" type="file" multiple accept=".csv" aria-label="导入多份试用记录"><button id="trial-clear">清空汇总</button></div>
+  <p role="status" id="trial-status">尚未导入试用记录。</p>
+  <div class="scroll"><table id="trial-totals" hidden></table></div>
+  <small>独立完成率以该任务的有效记录数为分母，耗时中位数包含未完成的尝试。汇总不展示备注，也不保存或上传文件。</small>
+  <p><button id="trial-export" hidden>导出任务汇总 CSV</button></p>
+</section>
+</main><script>
+const tasks=[
+ ['找到牛的胃室','奶牛吃下的草料主要在哪里发酵？请在标本中指出这个胃室，并用自己的话说出作用。'],
+ ['比较两项简化结果','把小鼠的双肾和眼球都简化到目标 10% 档，哪一项的体积变化百分比绝对值更大？指出图中颜色表示什么。'],
+ ['观察一次心搏','进入人体标本，在心脏上分别展示收缩末和舒张末。演示中的时间可以当作人的实际心率吗？'],
+ ['核对网格缺片','选做。灰海豚右前肢简化至 50% 后，面积变化不到 1%，为什么没有获建议？用热图找出变化的位置。'],
+ ['比较鳄类吻形','选做。把三份鳄类扫描都调到距前端 25% 处，读出宽长比。说明直接比较三件标本时要注意的一个差异。']
+];
+const root=document.getElementById('tasks'),save=document.getElementById('save'),statusLine=document.getElementById('status');
+let active;
+const entries=tasks.map(([title,text],i)=>{
+ const el=document.createElement('article');
+ el.innerHTML='<h2>0'+(i+1)+'　'+title+'</h2><p>'+text+'</p><div class="bar"><button class="start">开始计时</button><button class="stop" disabled>停表</button><output>—</output><select aria-label="'+title+'完成情况" disabled><option value="">选择结果</option><option>独立完成</option><option>提示后完成</option><option>未完成</option></select></div><label>观察与误读点<textarea placeholder="例如试用者输入的搜索词或提出的问题"></textarea></label>';
+ root.append(el);
+ const start=el.querySelector('.start'),stop=el.querySelector('.stop'),out=el.querySelector('output'),result=el.querySelector('select');
+ const r={title,start,stop,out,result,note:el.querySelector('textarea')};
+ start.onclick=()=>{
+  if(active)return;
+  active=r;r.begin=performance.now();el.classList.add('active');stop.disabled=false;
+  entries.forEach(q=>q.start.disabled=true);
+  r.tick=()=>{r.seconds=(performance.now()-r.begin)/1000;out.value=r.seconds.toFixed(1)+' 秒';};
+  r.tick();r.timer=setInterval(r.tick,200);sync();
+ };
+ stop.onclick=()=>{
+  clearInterval(r.timer);r.tick();active=null;el.classList.remove('active');stop.disabled=true;result.disabled=false;r.stopped=true;
+  entries.forEach(q=>q.start.disabled=!!q.stopped);sync();
+ };
+ result.onchange=sync;return r;
+});
+function sync(){
+ const done=entries.filter(r=>r.stopped&&r.result.value);
+ save.disabled=!!active||!done.length||entries.some(r=>r.stopped&&!r.result.value);
+ statusLine.textContent=active?'计时中 · '+active.title:'已记录 '+done.length+' / '+entries.length+' 项';
+}
+const columns=['试用任务','耗时（秒）','完成情况','观察与误读点'];
+function download(rows,title){
+ const safe=s=>'"'+(/^[\s]*[=+@-]/.test(s)?"'":'')+s.replaceAll('"','""')+'"';
+ const blob=new Blob(['\uFEFF'+rows.map(line=>line.map(safe).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='形态志-'+title+'-'+Date.now()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+}
+save.onclick=()=>{
+ const rows=[columns];
+ for(const r of entries)if(r.result.value)rows.push([r.title,r.seconds.toFixed(1),r.result.value,r.note.value]);
+ download(rows,'试用记录');
+};
+</script><script src="trial-summary.js"></script></body></html>

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f5ef">
+  <title>形态志 · 生物标本馆</title>
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="compare-systems.css">
+  <link rel="stylesheet" href="workbench.css">
+  <link rel="stylesheet" href="scan-profile.css">
+  <link rel="stylesheet" href="physiology.css">
+  <link rel="stylesheet" href="explore.css">
+</head>
+<body>
+  <main id="catalog">
+    <header class="mast wrap">
+      <a class="brand" href="#" aria-label="形态志首页"><i data-icon="rosette"></i><strong>形态志</strong><span>MORPHO<br>ATLAS</span></a>
+      <nav aria-label="主导航">
+        <a href="#collection">馆藏目录</a><a href="#compare" class="compare-link">对照观察</a>
+        <a href="#lab">定量实验室</a><a href="#quiz">结构测验</a><a href="#notebook">观察记录</a>
+        <button id="guide"><i data-icon="book"></i>观察指南</button>
+      </nav>
+    </header>
+    <section class="hero" aria-labelledby="feature-name">
+      <div class="hero-container wrap">
+        <div class="hero-text">
+          <p class="feature-label"><span></span> 本期观察</p>
+          <h1 id="feature-name"></h1><div class="specimen-byline"><p id="feature-latin" class="latin"></p><span id="feature-origin" class="model-origin"></span></div>
+          <p id="feature-intro"></p>
+          <button id="open-feature" class="hero-cta"><i data-icon="aperture"></i>进入观察</button>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="hero-orbit"></div><img id="feature-image" alt=""></div>
+      </div>
+    </section>
+    <section id="collection" class="wrap" aria-labelledby="collection-title">
+      <div class="collection-header"><div><p class="eyebrow">THE COLLECTION</p><h2 id="collection-title">标本馆藏</h2></div><p id="count"></p></div>
+      <div class="filters"><div id="taxa" role="group" aria-label="按类型筛选"></div>
+        <label class="search"><i data-icon="search"></i><input id="search" type="search" maxlength="160" placeholder="搜器官，或问「牛怎么消化草」" aria-label="搜索生物、学名、器官或相关问题" aria-controls="catalog-cards"></label>
+      </div>
+      <div id="search-note" role="status" hidden></div>
+      <div id="search-scans" hidden></div>
+      <div id="catalog-cards"></div>
+      <div id="empty" hidden>
+        <p role="status">没有找到相符的标本。</p>
+        <div id="search-examples"><button>奶牛的胃有什么作用</button><button>人为什么有两个肺</button><button>鱼怎么呼吸</button><button>豌豆怎么发芽</button></div>
+        <button id="clear-search">查看全部标本</button>
+      </div>
+    </section>
+    <footer class="wrap"><span>形态志 · 生物标本馆</span><span>MORPHO ATLAS</span></footer>
+  </main>
+  <main id="workbench" class="wrap" hidden>
+    <div class="work-top"><a href="#collection">← 返回馆藏</a>
+      <div><a href="#lab">定量实验室</a><a href="#quiz">结构测验</a><a href="#notebook">观察记录</a></div>
+    </div>
+    <div id="work-body"></div>
+  </main>
+  <main id="compare-room" class="wrap" hidden aria-labelledby="compare-title">
+    <a href="#collection" class="compare-back">← 返回馆藏</a>
+    <header class="compare-heading"><h1 id="compare-title" tabindex="-1">对照观察</h1>
+      <p>任选两件标本并排观察，图中大小不代表真实体长。<a class="profile-link" href="#lab/profile">对照三件鳄类扫描 ↗</a></p></header>
+    <div class="compare-themes" id="compare-themes" role="group" aria-label="对照主题"></div>
+    <div class="compare-toolbar"><p id="compare-question" aria-live="polite"></p><div>
+      <label><input id="compare-link-views" type="checkbox" checked> 联动旋转与缩放</label>
+      <button id="compare-reset" type="button">还原视角</button></div></div>
+    <div class="compare-grid" id="compare-grid"></div>
+    <template id="compare-pane-template"><article class="compare-pane">
+      <header><label><span class="slot-name"></span><select class="compare-species"></select></label>
+        <div class="specimen-byline"><em class="compare-latin"></em><span class="compare-origin model-origin"></span></div></header>
+      <div class="compare-stage"><canvas tabindex="0"></canvas><img class="compare-preview" alt="" hidden><span class="compare-fallback" hidden>静态外观预览 · 可在下方查阅结构</span></div>
+      <div class="compare-body"><div class="compare-modes" role="group" aria-label="显示方式"><button type="button" data-layer="outer">外观</button><button type="button" data-layer="inner">内部</button></div>
+        <div class="compare-selector"><select class="compare-part" aria-label="选择观察结构"></select>
+          <button class="compare-isolate" type="button" aria-pressed="false">单独看</button></div>
+        <div class="compare-note" aria-live="polite"><h2></h2><p class="compare-location"></p><p class="compare-role"></p></div>
+        <a class="compare-detail" href="#">进入完整观察室 ↗</a>
+      </div>
+    </article></template>
+  </main>
+  <section id="viewer" hidden aria-label="全屏标本观察室">
+    <canvas id="scene" tabindex="0" aria-label="三维模型。拖动或用方向键旋转，滚轮或加减键缩放，点击结构显示解剖手记"></canvas>
+    <div id="no-gl" hidden><img id="fallback-image" alt=""><p id="fallback-message"></p></div>
+    <div class="dock" id="dock">
+      <div class="dock-top"><button id="leave"><i data-icon="grid"></i><span id="leave-label">返回馆藏</span></button><span class="dock-rule"></span><span id="realm"></span></div>
+      <h1 id="spec-name"></h1><div class="specimen-byline"><p id="latin" class="latin"></p><span id="specimen-origin" class="model-origin" aria-live="polite"></span></div><p id="summary"></p>
+      <div class="observing-controls">
+        <div class="modes" role="group" aria-label="观察方式"><button data-mode="outer" aria-pressed="true">外观</button><button data-mode="inner" aria-pressed="false">内部</button><button data-mode="section" aria-pressed="false">剖面</button></div>
+        <button id="tools-toggle" class="tools-toggle" aria-label="工具与结构目录" aria-expanded="false" aria-controls="tools-panel" title="工具与结构目录"><i data-icon="sliders"></i></button>
+      </div>
+      <div id="oral-controls" hidden>
+        <button id="gape" type="button" aria-pressed="false"><span>张嘴</span></button>
+        <select id="oral-select" aria-label="定位牙齿和舌头" hidden></select>
+      </div>
+      <div id="slice-panel" hidden><label for="slice">剖切深度</label><input id="slice" type="range" min="1" max="99" value="48"><output id="slice-value">48%</output></div>
+      <div id="exterior-choice" class="exterior-choice" role="group" aria-label="外观呈现方式" hidden><button data-exterior="art">彩色外观</button><button data-exterior="scan">几何表面</button></div>
+      <button id="group-tour" class="group-tour" hidden>观察牛胃 <span>四个胃室 ↗</span></button>
+      <button id="mouse-measure-open" class="group-tour" type="button" aria-controls="mouse-measure" hidden><strong>测量器官体积</strong> <span>切片与网格 ↗</span></button>
+      <div id="tools-panel" hidden>
+        <label for="part-select">结构目录</label><select id="part-select"></select>
+        <button id="muzzle-focus" class="group-tour" hidden>口鼻近看 <span aria-hidden="true">↗</span></button>
+        <button id="structure-focus" class="group-tour" type="button" hidden><strong></strong> <span aria-hidden="true">↗</span></button>
+        <a id="compare-from-specimen" href="#compare">与另一件标本对照 ↗</a>
+        <div class="tool-row"><button id="minus" aria-label="缩小" title="缩小"><i data-icon="minus"></i></button><button id="plus" aria-label="放大" title="放大"><i data-icon="plus"></i></button><button id="rotate" aria-label="自动旋转" aria-pressed="false" title="自动旋转"><i data-icon="play"></i></button><button id="reset" aria-label="恢复视角" title="恢复视角"><i data-icon="reset"></i></button><button id="fullscreen" aria-label="浏览器全屏" title="浏览器全屏"><i data-icon="expand"></i></button><button id="references" title="标本资料"><i data-icon="book"></i>资料</button></div>
+        <p class="gestures">拖动旋转，滚轮或双指缩放。点击器官查看说明。</p>
+      </div>
+    </div>
+    <div id="tag" hidden></div>
+    <aside id="part-detail" class="detail" hidden aria-labelledby="part-name">
+      <div class="detail-kicker"><span>解剖手记</span><button id="return-to-pick" type="button" hidden>点选处被遮挡 · 转回查看</button><button id="dismiss-detail" aria-label="收起器官说明"><i data-icon="close"></i></button></div>
+      <div class="detail-title" aria-live="polite"><h2 id="part-name"></h2><span id="system"></span></div>
+      <section id="mouse-measure" class="mouse-measure" aria-label="小鼠器官体积测量" hidden>
+        <div class="measure-heading"><h3>器官体积测量</h3><select id="mouse-measure-parts" aria-label="切换测量结构"></select></div>
+        <div id="mouse-measure-status" role="status" hidden></div>
+        <div id="mouse-measure-body" hidden>
+          <figure class="measure-figure">
+            <div class="measure-image"><canvas id="mouse-slice-image" width="190" height="104" role="img"></canvas><span class="measure-dorsal">背</span><span class="measure-right">右</span><span class="measure-left">左</span></div>
+            <figcaption><div class="measure-layers" role="group" aria-label="切片底图"><button type="button" data-mouse-layer="ct" aria-pressed="true" title="USC Digimouse 配准 CT，0.2 mm 取样">配准 CT</button><button type="button" data-mouse-layer="labels" aria-pressed="false">组织标注</button></div><label class="measure-legend"><input id="mouse-contour" type="checkbox" checked> 显示轮廓</label></figcaption>
+          </figure>
+          <div class="measure-slices"><label for="mouse-slice">横断层</label><input id="mouse-slice" type="range" step="1"><output id="mouse-slice-index" for="mouse-slice"></output></div>
+          <p id="mouse-slice-info"></p>
+          <div class="measure-volumes">
+            <div><span>标注体积</span><strong id="mouse-volume-label"></strong></div>
+            <div><span>简化前网格</span><strong id="mouse-volume-before"></strong></div>
+            <div><span>简化后网格</span><strong id="mouse-volume-after"></strong></div>
+          </div>
+          <p class="measure-change"><span>网格体积变化</span><strong id="mouse-volume-change"></strong></p>
+          <p id="mouse-measure-quality" hidden></p>
+          <details id="mouse-measure-method"><summary>计算依据与显示网格</summary><p id="mouse-measure-description"></p><p id="mouse-measure-export"></p><p>灰度底图取自 USC Digimouse 同一标本的配准 CT，按 0.2 mm 取样。双侧结构使用这只雄性裸鼠的双侧合计体积。</p></details>
+        </div>
+      </section>
+      <div id="group-guide" hidden></div>
+      <section id="model-measure" class="mouse-measure" aria-label="标本结构测量" hidden>
+        <div class="measure-heading"><h3>结构切片与测量</h3><select id="model-measure-parts" aria-label="切换测量结构"></select></div>
+        <p id="model-measure-status" role="status" hidden></p>
+        <div id="model-measure-body" hidden>
+          <figure class="measure-figure">
+            <div class="measure-image"><canvas id="model-slice-image" role="img"></canvas><span class="section-source"></span></div>
+            <figcaption><div class="measure-layers" role="group" aria-label="切片采用的网格"><button type="button" data-model-layer="before" aria-pressed="true">原网格</button><button type="button" data-model-layer="after" aria-pressed="false">简化网格</button></div><label class="measure-legend"><input id="model-contour" type="checkbox" checked> 显示轮廓</label></figcaption>
+          </figure>
+          <div class="measure-slices"><label for="model-slice">模型切层</label><input id="model-slice" type="range" step="1"><output id="model-slice-index" for="model-slice"></output></div>
+          <div id="model-slice-jump" hidden><span></span><button type="button"></button></div>
+          <p id="model-slice-info"></p>
+          <div class="measure-volumes model-volumes"><div><span id="model-before-label"></span><strong id="model-before"></strong></div><div><span id="model-after-label"></span><strong id="model-after"></strong></div></div>
+          <p class="measure-change"><span id="model-change-label"></span><strong id="model-change"></strong></p>
+          <p id="model-quality" hidden></p>
+          <details id="model-measure-method"><summary>计算依据与单位</summary><p id="model-measure-description"></p><p id="model-measure-units"></p></details>
+        </div>
+      </section>
+      <div aria-live="polite">
+      <dl><dt>位置</dt><dd id="location"></dd><dt>功能</dt><dd id="role"></dd></dl>
+      <details id="observe-note"><summary>观察提示</summary><p id="observe"></p></details></div>
+      <div class="part-actions"><button id="focus"><i data-icon="focus"></i>拉近观察</button><button id="isolate" aria-pressed="false"><i data-icon="layers"></i><span>单独显示</span></button><button id="section-part" aria-pressed="false">单独剖开</button></div>
+      <div class="part-actions study-actions"><a id="part-lab" href="#lab">定量实验 ↗</a><button id="note-open">记一笔</button></div>
+    </aside>
+  </section>
+  <dialog id="modal"><div class="dialog-head"><h2 id="dialog-title"></h2><button id="close" aria-label="关闭"><i data-icon="close"></i></button></div><div id="dialog-content"></div></dialog>
+  <script src="vendor/three.min.js"></script>
+  <script src="models/human.js"></script><script src="models/jelly.js"></script><script src="models/trout.js"></script><script src="models/lily.js"></script><script src="models/snail.js"></script><script src="models/bee.js"></script><script src="models/rabbit.js"></script>
+  <script src="models/monarch.js"></script><script src="models/sunflower.js"></script><script src="models/octopus.js"></script><script src="models/starfish.js"></script><script src="models/bluetit.js"></script><script src="models/gecko.js"></script>
+  <script src="models/mouse.js"></script><script src="models/hedgehog.js"></script><script src="models/pigeon.js"></script><script src="models/toad.js"></script><script src="models/earthworm.js"></script><script src="models/spider.js"></script>
+  <script src="mouse-exterior.js"></script>
+  <script src="models/carnivora-geometry.js"></script><script src="models/cat.js"></script><script src="models/dog.js"></script>
+  <script src="ungulate-mouth.js"></script><script src="models/horse.js"></script><script src="models/cow.js"></script>
+  <script src="models/seaturtle.js"></script><script src="models/bat.js"></script><script src="models/fern.js"></script><script src="models/mushroom.js"></script>
+  <script src="models/axolotl.js"></script><script src="models/ladybird.js"></script><script src="models/perch.js"></script><script src="models/pea.js"></script>
+  <script src="models/flytrap.js"></script>
+  <script src="models/penguin.js"></script><script src="models/cornsnake.js"></script>
+  <script src="models/crayfish.js"></script>
+  <script src="provenance.js"></script>
+  <script src="assets/studio-light.js"></script>
+  <script src="assets/cow-hair.js"></script>
+  <script src="specimen-ground.js"></script>
+  <script src="assets/reference-studies.js"></script>
+  <script src="physiology.js"></script>
+  <script src="sections.js"></script><script src="viewer.js"></script><script src="compare.js"></script><script src="mouse-measure.js"></script><script src="model-measure-data.js"></script><script src="model-measure.js"></script>
+  <script src="vendor/meshopt-simplifier.js"></script>
+  <script src="lab-geometry.js"></script>
+  <script src="assets/scans/catalog.js"></script>
+  <script src="lab-sources.js"></script>
+  <script src="lab-volume.js"></script>
+  <script src="assets/digimouse-example.js"></script>
+  <script src="lab-import.js"></script>
+  <script src="lab-preview.js"></script>
+  <script src="notebook.js"></script>
+  <script src="explore.js"></script>
+  <script src="learning.js"></script>
+  <script src="quiz.js"></script>
+  <script src="lab-comparison.js"></script>
+  <script src="scan-profile.js"></script>
+  <script src="workbench.js"></script>
+  <script src="atlas.js"></script>
+</body></html>

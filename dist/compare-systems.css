@@ -1,0 +1,59 @@
+.compare-options{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  margin:20px 0 12px;
+  gap:10px 24px;
+}
+.compare-options .compare-themes{margin:0}
+#compare-title:focus{outline:none}
+#compare-save{background:#294539;border-color:#294539;color:#fff8e9}
+#compare-save:hover{background:#3b5949}
+.compare-toolbar>div{flex-wrap:wrap}
+@supports(grid-template-rows:subgrid){
+  .compare-grid{row-gap:0}
+  .compare-pane{display:grid;grid-row:span 3;grid-template-rows:subgrid}
+}
+.compare-match,.compare-match label{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+}
+.compare-match{gap:16px;flex-wrap:wrap}
+.compare-match label{color:var(--muted);font-size:13px}
+.compare-match select{
+  padding:6px 9px;
+  color:var(--ink);
+  background:#fffef9;
+  border:1px solid #bec9b9;
+  border-radius:7px;
+  font-size:14px;
+  cursor:pointer;
+  min-width:0;
+}
+.compare-pair-label{
+  font-size:14px;
+  line-height:1.5;
+  color:#82512c;
+  font-weight:600;
+  padding-top:6px;
+}
+.compare-note .compare-tip{
+  margin-top:10px;
+  padding:1px 0 1px 10px;
+  border-left:2px solid #bb885c;
+  color:#734c2e;
+}
+@media(max-width:680px){
+  .compare-options{display:grid;gap:9px;margin:12px 0 8px}
+  .compare-options .compare-themes{gap:4px}
+  .compare-options .compare-themes button{padding:5px 4px}
+  .compare-match{flex-wrap:nowrap;gap:8px}
+  .compare-match label{flex:1;display:grid;gap:2px;font-size:12px}
+  .compare-match select{width:100%;font-size:13px;padding:5px 4px}
+  .compare-toolbar>div{gap:7px}
+  .compare-pair-label{font-size:12px;padding-top:4px}
+  .compare-note .compare-tip{padding-left:6px}
+}

@@ -1,0 +1,36 @@
+#physiology{margin:6px 0 9px;color:#244536}
+#physio-open,.physio-head,.physio-info,.physio-actions{display:flex;align-items:center;gap:8px}
+#physio-open{width:100%;padding:9px 11px;border-radius:7px;background:#e2e9db;text-align:left;font-size:14px}
+#physio-open:hover{background:#d5e0ce}
+#physio-open svg{color:#9a5c34}
+#physio-open span{margin-left:auto;color:#58624e;font-size:12px}
+#physio-lesson{border-top:1px solid #c8d2c1;padding-top:7px}
+.physio-head{justify-content:space-between}
+.physio-head strong{font:650 17px/1.45 var(--serif)}
+#physio-stop{color:#865434;font-size:13px;padding:5px 1px}
+#physio-stop:hover,.physio-actions button:hover{text-decoration:underline}
+.physio-info{margin:5px 0;font-size:13px;line-height:1.6;min-height:3.2em}
+.physio-info b{white-space:nowrap;font-size:14px;border-radius:5px;padding:3px 6px;background:#e5e9dd}
+.physio-time{margin:0 0 8px;position:relative}
+.physio-time svg{display:block;width:calc(100% - 16px);height:36px;margin:0 8px}
+.physio-curve{stroke:#456648;stroke-width:1.7;fill:none}
+.physio-area{fill:#dfe7d7}
+.physio-time line{stroke:#985932;stroke-width:2}
+#physio-time{display:block;width:100%;accent-color:#97552e;cursor:ew-resize;margin:0}
+.physio-actions{justify-content:space-between;gap:4px}
+.physio-actions button,#physio-speed{padding:6px 7px;color:#365241;font-size:13px;font-weight:550;border:1px solid #a7b59f;border-radius:6px;background:transparent;white-space:nowrap}
+.physio-actions button{flex:1}
+#physio-play{background:#355542;color:#fff;border-color:#355542}
+#physio-speed{width:78px}
+#physio-lesson p{margin:9px 0 0;color:#686853;font-size:12px;line-height:1.6}
+#physio-lesson a{color:#865434}
+#part-detail.in-physiology>:not(.detail-kicker,.detail-title,#physiology){display:none!important}
+#physiology :focus-visible{outline:2px solid #955632;outline-offset:2px}
+@media(max-width:680px),(max-height:590px){
+  #physio-lesson{padding-top:1px}
+  .physio-info{font-size:12px}
+  #physio-lesson p{margin-top:6px}
+  .physio-actions button,#physio-speed{padding-inline:4px}
+  #physio-speed{width:70px}
+  .physio-time svg{height:27px}
+}
